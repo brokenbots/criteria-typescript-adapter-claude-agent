@@ -22,8 +22,8 @@ Dependency hygiene is enforced in CI and documented in
   gate; no shipping known vulnerabilities. Exceptions are documented + dated in
   [`osv-scanner.toml`](osv-scanner.toml).
 - **`deps-report`** — non-blocking freshness report (`bun outdated`).
-- **7-day cooldown** on new releases (security fixes exempt); no automated
-  update bot (small dependency surface — see the policy).
+- **7-day cooldown** on new releases (security fixes exempt), applied by
+  Dependabot on the routine minor/patch lane (see the policy).
 
 Reproduce the CI security checks locally:
 

@@ -7,7 +7,7 @@
     "build:linux-x64": "bun scripts/build.ts --target=bun-linux-x64",
     "build:linux-arm64": "bun scripts/build.ts --target=bun-linux-arm64",
     "build:darwin-arm64": "bun scripts/build.ts --target=bun-darwin-arm64",
-    "binary:install": "mkdir -p ${HOME}/.criteria/adapters && cp bin/criteria-adapter-claude-agent ${HOME}/.criteria/adapters/",
+    "binary:install": "mkdir -p \"${HOME}/.criteria/adapters\" && cp bin/criteria-adapter-claude-agent \"${HOME}/.criteria/adapters/\"",
     "test": "bun test",
     "clean": "rm -f bin/criteria-adapter-claude-agent",
     "vuln-scan": "osv-scanner scan source --config=osv-scanner.toml -r .",
