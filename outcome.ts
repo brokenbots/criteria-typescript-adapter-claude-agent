@@ -383,7 +383,10 @@ export function buildOutcomeMcpServer(options: BuildOutcomeServerOptions) {
         description: ADAPTER_TOOL_DESCRIPTION,
         inputSchema: {
           target: z.string().describe("Full adapter.<type>.<name>.tools[.<tool>] target"),
-          args: z.record(z.string(), z.any()).optional(),
+          // z.record crashes SDK 0.3.268's bundled zod conversion on
+          // tools/list ("evaluating 'ctx.deferred.push'"); a passthrough
+          // object converts cleanly and validates the same.
+          args: z.object({}).passthrough().optional(),
         },
         annotations: { readOnlyHint: false, destructiveHint: false },
         handler: async (args: any) => {
@@ -623,7 +626,8 @@ function buildContractOutcomeMcpServer(options: BuildOutcomeServerOptions) {
         description: ADAPTER_TOOL_DESCRIPTION,
         inputSchema: {
           target: z.string().describe("Full adapter.<type>.<name>.tools[.<tool>] target"),
-          args: z.record(z.string(), z.any()).optional(),
+          // Same SDK 0.3.268 z.record conversion crash as above.
+          args: z.object({}).passthrough().optional(),
         },
         annotations: { readOnlyHint: false, destructiveHint: false },
         handler: async (args: any) => {

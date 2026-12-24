@@ -32,9 +32,13 @@ import * as path from "node:path";
 
 const cwd = process.cwd();
 
+// SDK <0.3 splits flag and value into two argv entries; SDK 0.3.268 serializes
+// `--resume=<id>` as a single entry, so accept both forms.
 function argValue(name) {
   const i = process.argv.indexOf(name);
-  return i >= 0 && i + 1 < process.argv.length ? process.argv[i + 1] : undefined;
+  if (i >= 0 && i + 1 < process.argv.length) return process.argv[i + 1];
+  const joined = process.argv.find((a) => a.startsWith(`${name}=`));
+  return joined !== undefined ? joined.slice(name.length + 1) : undefined;
 }
 
 function countLines(file) {
