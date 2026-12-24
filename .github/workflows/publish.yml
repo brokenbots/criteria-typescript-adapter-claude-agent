@@ -90,7 +90,7 @@ jobs:
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Publish
-        uses: brokenbots/publish-adapter@v0
+        uses: brokenbots/publish-adapter@c18b7451eb05ca9153098f2b1e4e1843c216b76b # v0
         with:
           # Directory containing the multi-platform bin/<os>/<arch>/ tree.
           binary: ${{ github.workspace }}/criteria-typescript-adapter-claude-agent/artifact

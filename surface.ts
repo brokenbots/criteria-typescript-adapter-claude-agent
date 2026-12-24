@@ -359,7 +359,10 @@ function stepSurfaceZodShape(
   const payloadDoc = properties.payload as Record<string, unknown>;
   const payloadDescription = payloadDoc.description as string;
   if (branches.length === 0) {
-    shape.payload = z.record(z.string(), z.unknown()).optional().describe(payloadDescription);
+    // z.record crashes the SDK's bundled zod JSON-schema converter on
+    // tools/list ("ctx.deferred.push", SDK 0.3.268); z.object({}).passthrough()
+    // keeps the permissive any-object semantics without that conversion path.
+    shape.payload = z.object({}).passthrough().optional().describe(payloadDescription);
   } else if (branches.length === 1) {
     shape.payload = looseObjectFromSchema(branches[0].schema).optional().describe(payloadDescription);
   } else {
